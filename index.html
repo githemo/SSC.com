@@ -6,6 +6,7 @@
     <title>Suhbah Soccer Camp - Train Like a Champion</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" type="text/css" href="style.css">
 </head>
 <body>
@@ -20,6 +21,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#coaches">Coaches</a></li>
                 <li><a href="#programs">Programs</a></li>
+                <li><a href="#services">Services</a></li>
                 <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -202,6 +204,187 @@
             </div>
         </div>
     </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Training Services & Packages</h2>
+                <p>Choose the perfect training package for your development goals. Purchase your package and book sessions through our calendar.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Comp(elite) Tier -->
+                <div class="service-card featured">
+                    <div class="service-badge">MOST POPULAR</div>
+                    <div class="service-header">
+                        <h3>Comp(elite) Tier</h3>
+                        <div class="service-price">
+                            <span class="price">$499</span>
+                            <span class="period">per 3 months</span>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p class="service-description">Comprehensive elite training focusing on technique, fitness, akhlaq development, and tactical awareness with personalized game analysis.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-futbol"></i> 4 Field Sessions</li>
+                            <li><i class="fas fa-dumbbell"></i> 2 Gym Sessions</li>
+                            <li><i class="fas fa-video"></i> 1 Game Analysis Session</li>
+                            <li><i class="fas fa-chart-line"></i> Video Analysis & Sit-down Sessions</li>
+                            <li><i class="fas fa-plus-circle"></i> Optional Diet Plan (+$49)</li>
+                        </ul>
+                        <p class="service-total">Total: 6 sessions</p>
+                        <button class="service-btn" onclick="openBookingModal('comp-elite', 499, 6, 3)">Purchase & Book Sessions</button>
+                    </div>
+                </div>
+
+                <!-- Pro Tier -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Pro Tier</h3>
+                        <div class="service-price">
+                            <span class="price">$399</span>
+                            <span class="period">per 2 months</span>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p class="service-description">Advanced training program focusing on technique, fitness, akhlaq development, and tactical awareness.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-futbol"></i> 4 Field Sessions</li>
+                            <li><i class="fas fa-dumbbell"></i> 1 Gym Session</li>
+                            <li><i class="fas fa-plus-circle"></i> Optional Diet Plan (+$49)</li>
+                        </ul>
+                        <p class="service-total">Total: 5 sessions</p>
+                        <button class="service-btn" onclick="openBookingModal('pro', 399, 5, 2)">Purchase & Book Sessions</button>
+                    </div>
+                </div>
+
+                <!-- Foundations Tier -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <h3>Foundations Tier</h3>
+                        <div class="service-price">
+                            <span class="price">$339</span>
+                            <span class="period">per month</span>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p class="service-description">Essential training focused on building strong fundamentals in technique, fitness, akhlaq development, and tactical awareness.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-futbol"></i> 4 Field Sessions</li>
+                        </ul>
+                        <p class="service-total">Total: 4 sessions</p>
+                        <button class="service-btn" onclick="openBookingModal('foundations', 339, 4, 1)">Purchase & Book Sessions</button>
+                    </div>
+                </div>
+
+                <!-- Single Sessions -->
+                <div class="service-card compact">
+                    <div class="service-header">
+                        <h3>Single Field Session</h3>
+                        <div class="service-price">
+                            <span class="price">$97</span>
+                            <span class="period">per session</span>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p class="service-description">One-time field training session for technique and skill development.</p>
+                        <button class="service-btn" onclick="openBookingModal('single-field', 97, 1, 0)">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="service-card compact">
+                    <div class="service-header">
+                        <h3>Single Gym Session</h3>
+                        <div class="service-price">
+                            <span class="price">$59</span>
+                            <span class="period">per session</span>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p class="service-description">One-time gym session focused on strength and conditioning.</p>
+                        <button class="service-btn" onclick="openBookingModal('single-gym', 59, 1, 0)">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+            <div class="modal-header">
+                <h2>Book Your Training Sessions</h2>
+                <p id="selectedPackage"></p>
+            </div>
+            <div class="modal-body">
+                <div class="booking-steps">
+                    <div class="step active" id="step1">
+                        <h3><i class="fas fa-info-circle"></i> Package Details</h3>
+                        <div id="packageDetails"></div>
+                        <div class="add-ons" id="addOnsSection" style="display: none;">
+                            <h4>Add-Ons</h4>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="dietPlan" value="49">
+                                <span>Tailored Athlete Diet Plan (+$49)</span>
+                            </label>
+                        </div>
+                        <button class="modal-btn" onclick="goToCalendar()">Continue to Booking Calendar</button>
+                    </div>
+                    <div class="step" id="step2">
+                        <h3><i class="fas fa-calendar-alt"></i> Select Your Sessions</h3>
+                        <p class="calendar-instruction">Choose your preferred dates and times for your sessions</p>
+                        <div id="bookingCalendar">
+                            <div class="calendar-header">
+                                <button class="calendar-nav" onclick="previousMonth()">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <h4 id="currentMonth"></h4>
+                                <button class="calendar-nav" onclick="nextMonth()">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <div id="calendar"></div>
+                            <div class="time-selection" id="timeSelection" style="display: none;">
+                                <h4>Select Time for <span id="selectedDate"></span></h4>
+                                <div class="time-slots" id="timeSlots"></div>
+                            </div>
+                        </div>
+                        <div class="selected-sessions">
+                            <h4>Your Selected Sessions (<span id="sessionCount">0</span>/<span id="totalSessions">0</span>)</h4>
+                            <div id="sessionsList"></div>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="modal-btn secondary" onclick="backToDetails()">Back</button>
+                            <button class="modal-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                        </div>
+                    </div>
+                    <div class="step" id="step3">
+                        <h3><i class="fas fa-credit-card"></i> Checkout</h3>
+                        <div class="checkout-summary">
+                            <h4>Order Summary</h4>
+                            <div id="checkoutDetails"></div>
+                            <div class="total-price">
+                                <span>Total:</span>
+                                <span id="totalPrice">$0</span>
+                            </div>
+                        </div>
+                        <div class="checkout-form">
+                            <h4>Contact Information</h4>
+                            <input type="text" placeholder="Full Name" id="customerName" required>
+                            <input type="email" placeholder="Email Address" id="customerEmail" required>
+                            <input type="tel" placeholder="Phone Number" id="customerPhone" required>
+                            <textarea placeholder="Additional Notes (Optional)" id="customerNotes" rows="3"></textarea>
+                        </div>
+                        <div class="booking-actions">
+                            <button class="modal-btn secondary" onclick="backToCalendar()">Back</button>
+                            <button class="modal-btn" onclick="completeBooking()">Complete Purchase</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Reviews Section -->
     <section id="reviews" class="reviews">
@@ -421,6 +604,399 @@
                 navbar.classList.remove('scrolled');
             }
         });
+
+        // Booking System Variables
+        let currentBooking = {
+            package: '',
+            price: 0,
+            sessions: 0,
+            months: 0,
+            selectedSessions: [],
+            addOns: []
+        };
+
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let selectedDate = null;
+
+        const timeSlots = [
+            '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+            '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM',
+            '05:00 PM', '06:00 PM', '07:00 PM'
+        ];
+
+        // Open booking modal
+        function openBookingModal(packageName, price, sessions, months) {
+            currentBooking = {
+                package: packageName,
+                price: price,
+                sessions: sessions,
+                months: months,
+                selectedSessions: [],
+                addOns: []
+            };
+
+            const modal = document.getElementById('bookingModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+
+            // Update modal header
+            const packageNames = {
+                'comp-elite': 'Comp(elite) Tier',
+                'pro': 'Pro Tier',
+                'foundations': 'Foundations Tier',
+                'single-field': 'Single Field Session',
+                'single-gym': 'Single Gym Session'
+            };
+
+            document.getElementById('selectedPackage').textContent = packageNames[packageName];
+
+            // Show package details
+            const periodText = months === 0 ? 'One-time session' : months === 1 ? 'Monthly' : `${months} months`;
+            document.getElementById('packageDetails').innerHTML = `
+                <div style="background: var(--background-gray); padding: 1.5rem; border-radius: 10px;">
+                    <p style="font-size: 1.1rem; color: var(--text-gray); margin-bottom: 1rem;">
+                        <strong style="color: var(--text-dark);">Package:</strong> ${packageNames[packageName]}
+                    </p>
+                    <p style="font-size: 1.1rem; color: var(--text-gray); margin-bottom: 1rem;">
+                        <strong style="color: var(--text-dark);">Price:</strong> $${price}
+                    </p>
+                    <p style="font-size: 1.1rem; color: var(--text-gray); margin-bottom: 1rem;">
+                        <strong style="color: var(--text-dark);">Sessions:</strong> ${sessions}
+                    </p>
+                    <p style="font-size: 1.1rem; color: var(--text-gray);">
+                        <strong style="color: var(--text-dark);">Duration:</strong> ${periodText}
+                    </p>
+                </div>
+            `;
+
+            // Show add-ons for eligible packages
+            const addOnsSection = document.getElementById('addOnsSection');
+            if (packageName === 'comp-elite' || packageName === 'pro') {
+                addOnsSection.style.display = 'block';
+            } else {
+                addOnsSection.style.display = 'none';
+            }
+
+            // Reset to step 1
+            showStep(1);
+        }
+
+        // Close booking modal
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+            currentBooking.selectedSessions = [];
+            document.getElementById('dietPlan').checked = false;
+        }
+
+        // Show specific step
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById(`step${stepNumber}`).classList.add('active');
+        }
+
+        // Go to calendar
+        function goToCalendar() {
+            // Check if diet plan add-on is selected
+            const dietPlan = document.getElementById('dietPlan');
+            if (dietPlan && dietPlan.checked) {
+                currentBooking.addOns = [{ name: 'Tailored Athlete Diet Plan', price: 49 }];
+            } else {
+                currentBooking.addOns = [];
+            }
+
+            showStep(2);
+            renderCalendar();
+            updateSessionCounter();
+        }
+
+        // Calendar functions
+        function renderCalendar() {
+            const calendar = document.getElementById('calendar');
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+
+            document.getElementById('currentMonth').textContent =
+                `${monthNames[currentMonth]} ${currentYear}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+
+            let calendarHTML = '';
+
+            // Day labels
+            const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            dayLabels.forEach(label => {
+                calendarHTML += `<div class="calendar-day day-label">${label}</div>`;
+            });
+
+            // Empty cells for days before month starts
+            for (let i = 0; i < firstDay; i++) {
+                calendarHTML += '<div class="calendar-day disabled"></div>';
+            }
+
+            // Days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const date = new Date(currentYear, currentMonth, day);
+                const isPast = date < today.setHours(0, 0, 0, 0);
+                const dateString = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isSelected = currentBooking.selectedSessions.some(s => s.date === dateString);
+
+                calendarHTML += `<div class="calendar-day ${isPast ? 'disabled' : ''} ${isSelected ? 'selected' : ''}"
+                    ${!isPast ? `onclick="selectDate('${dateString}')"` : ''}>
+                    ${day}
+                </div>`;
+            }
+
+            calendar.innerHTML = calendarHTML;
+        }
+
+        function previousMonth() {
+            if (currentMonth === 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else {
+                currentMonth--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            if (currentMonth === 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else {
+                currentMonth++;
+            }
+            renderCalendar();
+        }
+
+        function selectDate(dateString) {
+            // Check if max sessions already selected
+            if (currentBooking.selectedSessions.length >= currentBooking.sessions) {
+                alert(`You can only select ${currentBooking.sessions} session(s) for this package.`);
+                return;
+            }
+
+            selectedDate = dateString;
+            document.getElementById('selectedDate').textContent = new Date(dateString).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Show time selection
+            document.getElementById('timeSelection').style.display = 'block';
+            renderTimeSlots();
+        }
+
+        function renderTimeSlots() {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            let html = '';
+
+            timeSlots.forEach(time => {
+                // Check if this time slot is already booked for selected date
+                const isBooked = currentBooking.selectedSessions.some(
+                    s => s.date === selectedDate && s.time === time
+                );
+
+                html += `<div class="time-slot ${isBooked ? 'disabled' : ''}"
+                    ${!isBooked ? `onclick="selectTime('${time}')"` : ''}>
+                    ${time}
+                </div>`;
+            });
+
+            timeSlotsContainer.innerHTML = html;
+        }
+
+        function selectTime(time) {
+            // Check if max sessions already selected
+            if (currentBooking.selectedSessions.length >= currentBooking.sessions) {
+                alert(`You can only select ${currentBooking.sessions} session(s) for this package.`);
+                return;
+            }
+
+            // Add session
+            currentBooking.selectedSessions.push({
+                date: selectedDate,
+                time: time
+            });
+
+            // Hide time selection
+            document.getElementById('timeSelection').style.display = 'none';
+
+            // Update display
+            renderCalendar();
+            updateSessionsList();
+            updateSessionCounter();
+        }
+
+        function updateSessionCounter() {
+            document.getElementById('sessionCount').textContent = currentBooking.selectedSessions.length;
+            document.getElementById('totalSessions').textContent = currentBooking.sessions;
+        }
+
+        function updateSessionsList() {
+            const sessionsList = document.getElementById('sessionsList');
+            if (currentBooking.selectedSessions.length === 0) {
+                sessionsList.innerHTML = '<p style="color: var(--text-gray); text-align: center;">No sessions selected yet</p>';
+                return;
+            }
+
+            let html = '';
+            currentBooking.selectedSessions.forEach((session, index) => {
+                const dateObj = new Date(session.date);
+                const formattedDate = dateObj.toLocaleDateString('en-US', {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric'
+                });
+
+                html += `
+                    <div class="session-item">
+                        <div class="session-item-info">
+                            <div class="session-item-date">${formattedDate}</div>
+                            <div class="session-item-time">${session.time}</div>
+                        </div>
+                        <button class="remove-session" onclick="removeSession(${index})">Remove</button>
+                    </div>
+                `;
+            });
+
+            sessionsList.innerHTML = html;
+        }
+
+        function removeSession(index) {
+            currentBooking.selectedSessions.splice(index, 1);
+            renderCalendar();
+            updateSessionsList();
+            updateSessionCounter();
+        }
+
+        function backToDetails() {
+            showStep(1);
+        }
+
+        function proceedToCheckout() {
+            if (currentBooking.selectedSessions.length !== currentBooking.sessions) {
+                alert(`Please select all ${currentBooking.sessions} session(s) before proceeding.`);
+                return;
+            }
+
+            showStep(3);
+            displayCheckoutSummary();
+        }
+
+        function displayCheckoutSummary() {
+            const packageNames = {
+                'comp-elite': 'Comp(elite) Tier',
+                'pro': 'Pro Tier',
+                'foundations': 'Foundations Tier',
+                'single-field': 'Single Field Session',
+                'single-gym': 'Single Gym Session'
+            };
+
+            let summaryHTML = `
+                <div style="background: var(--accent-white); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <strong>${packageNames[currentBooking.package]}</strong>
+                    <div style="float: right;">$${currentBooking.price}</div>
+                </div>
+            `;
+
+            // Add sessions
+            currentBooking.selectedSessions.forEach(session => {
+                const dateObj = new Date(session.date);
+                const formattedDate = dateObj.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+                summaryHTML += `
+                    <div style="background: var(--accent-white); padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-gray);">
+                        ${formattedDate} at ${session.time}
+                    </div>
+                `;
+            });
+
+            // Add add-ons
+            currentBooking.addOns.forEach(addon => {
+                summaryHTML += `
+                    <div style="background: var(--accent-white); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; margin-top: 1rem;">
+                        <strong>${addon.name}</strong>
+                        <div style="float: right;">$${addon.price}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('checkoutDetails').innerHTML = summaryHTML;
+
+            // Calculate total
+            const addOnsTotal = currentBooking.addOns.reduce((sum, addon) => sum + addon.price, 0);
+            const total = currentBooking.price + addOnsTotal;
+            document.getElementById('totalPrice').textContent = `$${total}`;
+        }
+
+        function backToCalendar() {
+            showStep(2);
+        }
+
+        function completeBooking() {
+            const name = document.getElementById('customerName').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const notes = document.getElementById('customerNotes').value.trim();
+
+            if (!name || !email || !phone) {
+                alert('Please fill in all required fields (Name, Email, Phone).');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            // In a real application, you would send this data to your server
+            const bookingData = {
+                ...currentBooking,
+                customer: {
+                    name,
+                    email,
+                    phone,
+                    notes
+                }
+            };
+
+            console.log('Booking data:', bookingData);
+
+            // Show success message
+            alert(`Thank you, ${name}! Your booking has been submitted successfully. We will contact you at ${email} to confirm your sessions and process payment.`);
+
+            // Close modal and reset
+            closeBookingModal();
+
+            // Reset form
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerEmail').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerNotes').value = '';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) {
+                closeBookingModal();
+            }
+        };
     </script>
 </body>
 </html>
